@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glairen — Command Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-header">
+        <img src="logo.png" alt="Glairen Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <span class="brand-title">GLAIREN</span>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="chat-tab">Command Center</button>
+        <button class="nav-btn" data-tab="api-tab">API & Router 2.0</button>
+        <button class="nav-btn" data-tab="voice-tab">Voice & Media Studio</button>
+        <button class="nav-btn" data-tab="termux-tab">Termux & Plugins</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <label for="modelSelect">Aktiv Model (Auto Fallback):</label>
+        <select id="modelSelect">
+          <option value="">Smart Router (Avtomatik)</option>
+        </select>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="chat-tab" class="tab-panel active">
+        <header class="panel-header">
+          <h2>Command Center</h2>
+          <span id="activeModelBadge" class="badge">Router 2.0 Hazirdir</span>
+        </header>
+
+        <div id="chatBox" class="chat-box">
+          <div class="msg assistant">Salam! Glairen Command Center aktivdir.</div>
+        </div>
+
+        <form id="chatForm" class="chat-input-bar">
+          <input type="text" id="userInput" placeholder="Amr va ya sualinizi yazin..." required autocomplete="off" />
+          <button type="submit">Gondar</button>
+        </form>
+      </section>
+
+      <section id="api-tab" class="tab-panel">
+        <header class="panel-header">
+          <h2>API Management & Smart Router 2.0</h2>
+        </header>
+        <div class="card">
+          <h3>Yeni Pulsuz / Lokal Provayder Alava Et</h3>
+          <form id="providerForm" class="grid-form">
+            <input type="text" id="provName" placeholder="Provayder adi" required />
+            <input type="url" id="provUrl" placeholder="Base URL" required />
+            <input type="password" id="provKey" placeholder="API Key (ixtiyari)" />
+            <select id="provType">
+              <option value="llm">LLM</option>
+              <option value="voice_tts">Voice Studio (TTS)</option>
+              <option value="voice_stt">Voice Studio (STT)</option>
+              <option value="media">Media Lab</option>
+            </select>
+            <input type="text" id="modelSlug" placeholder="Model Slug" />
+            <button type="submit">Yadda Saxla</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Qosulmus Provayderlar</h3>
+          <ul id="providerList" class="item-list"></ul>
+        </div>
+      </section>
+
+      <section id="voice-tab" class="tab-panel">
+        <header class="panel-header">
+          <h2>Voice & Media Studio</h2>
+        </header>
+        <div class="card">
+          <h3>Matni Sasa Cevir</h3>
+          <textarea id="ttsText" rows="4" placeholder="Saslandirilacay matni daxil edin..."></textarea>
+          <button id="runTtsBtn" class="action-btn">Sas Yarat</button>
+          <div id="studioResult" class="studio-output"></div>
+        </div>
+      </section>
+
+      <section id="termux-tab" class="tab-panel">
+        <header class="panel-header">
+          <h2>Termux / FCC Lokal Korpu Talimati</h2>
+        </header>
+        <div class="card">
+          <p>Termux-da lokal serveri acib <code>cloudflared</code> ila tunnel yaradin:</p>
+          <pre><code>pkg install python cloudflared -y
+cloudflared tunnel --url http://localhost:8000</code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

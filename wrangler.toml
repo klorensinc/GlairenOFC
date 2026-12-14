@@ -1,0 +1,11 @@
+name = "glairen-core"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "glairen_db"
+database_id = "BURAYA_OZ_D1_ID_NIZI_YAZIN"
