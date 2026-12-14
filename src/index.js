@@ -26,7 +26,7 @@ export default {
     try {
       if (path === "/api/chat" && request.method === "POST") {
         const { message, model_id, skill_id, history = [] } = await request.json();
-        const router = new SmartModelRouter(env.DB);
+        const router = new SmartModelRouter(env.DB, env);
         const toolEngine = new ToolEngine(env.DB);
 
         let systemPrompt = "San Glairen ekosisteminin agilli komakcisisasan.";
