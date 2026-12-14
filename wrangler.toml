@@ -8,4 +8,4 @@ directory = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "glairen_db"
-database_id = "BURAYA_OZ_D1_ID_NIZI_YAZIN"
+database_id = "d8d5f10c-3c95-4f93-929b-08aada1fdc3a"
